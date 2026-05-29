@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taller Mecánica — Diagnóstico, Reparación y Mantenimiento</title>
+    <meta name="description" content="Página web completa para un taller de mecánica: servicios, precios estimados, cómo trabajar, reseñas, contacto y solicitud de cita." />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <!-- Topbar -->
+    <header class="topbar" id="inicio">
+    <div class="container topbar__inner">
+        <div class="brand">
+        <div class="logo" aria-hidden="true">⚙️</div>
+        <div>
+            <div class="brand__name">Taller Mecánica</div>
+            <div class="brand__tag">Diagnóstico • Reparación • Mantenimiento</div>
+        </div>
+    </div>
+
+    <nav class="nav" aria-label="Navegación principal">
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">
+        ☰
+        </button>
+        <div class="nav__menu" id="menu" role="menu">
+            <a role="menuitem" href="#servicios">Servicios</a>
+            <a role="menuitem" href="#precios">Precios</a>
+            <a role="menuitem" href="#como-funcionamos">Cómo trabajamos</a>
+            <a role="menuitem" href="#galeria">Galería</a>
+            <a role="menuitem" href="#opiniones">Opiniones</a>
+            <a role="menuitem" href="#contacto">Contacto</a>
+        </div>
+      </nav>
+
+      <div class="topbar__cta">
+        <div class="chip" title="Horario">
+          <span class="chip__icon" aria-hidden="true">🕒</span>
+          <span>Lun–Sáb 8:00–18:00</span>
+        </div>
+        <a class="btn btn--primary" href="#contacto">Solicitar cita</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__content">
+        <div class="badge">Servicio profesional y transparente</div>
+        <h1>Tu vehículo en las mejores manos</h1>
+        <p class="lead">
+          Realizamos diagnóstico, reparaciones y mantenimiento preventivo con atención al detalle.
+          Te explicamos el problema y las opciones antes de trabajar.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#contacto">Pedir presupuesto</a>
+          <a class="btn btn--ghost" href="#servicios">Ver servicios</a>
+        </div>
+
+        <div class="hero__stats" aria-label="Beneficios">
+          <div class="stat">
+            <div class="stat__value">24–48h</div>
+            <div class="stat__label">Tiempo promedio de diagnóstico</div>
+          </div>
+          <div class="stat">
+            <div class="stat__value">Garantía</div>
+            <div class="stat__label">En trabajos y refacciones</div>
+          </div>
+          <div class="stat">
+            <div class="stat__value">Equipo</div>
+            <div class="stat__label">Herramientas y pruebas</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__card" role="region" aria-label="Buscador rápido">
+        <h2 class="card-title">¿Qué necesita tu auto?</h2>
+        <p class="muted">Selecciona el tipo de servicio y te sugerimos una revisión inicial.</p>
+
+        <div class="form">
+          <label for="servicioRapido">Servicio</label>
+          <select id="servicioRapido" name="servicioRapido">
+            <option value="" selected>Elige una opción…</option>
+            <option value="Mantenimiento preventivo">Mantenimiento preventivo</option>
+            <option value="Frenos">Frenos (discos, pastillas, líquido)</option>
+            <option value="Suspensión">Suspensión (amortiguadores)</option>
+            <option value="Motor">Motor (diagnóstico general)</option>
+            <option value="Aire acondicionado">Aire acondicionado</option>
+            <option value="Transmisión">Transmisión (caja/embrague)</option>
+            <option value="Electricidad">Electricidad (batería/alternador)</option>
+          </select>
+
+          <label for="marca">Marca del vehículo</label>
+          <input id="marca" name="marca" type="text" placeholder="Ej. Toyota, Nissan…" autocomplete="off" />
+
+          <label for="mensajeRapido">Síntomas o detalle</label>
+          <textarea id="mensajeRapido" name="mensajeRapido" rows="4" placeholder="Ej. Hace ruido al frenar, vibra al acelerar…"></textarea>
+
+          <button class="btn btn--primary" id="btnSugerencia" type="button">Obtener sugerencia</button>
+
+          <div class="result" id="resultSugerencia" aria-live="polite"></div>
+        </div>
+
+        <div class="hero__mini">
+          <div class="mini">
+            <div class="mini__icon" aria-hidden="true">📍</div>
+            <div>
+              <div class="mini__title">Atendemos cerca de ti</div>
+              <div class="mini__text">Zona urbana y alrededores</div>
+            </div>
+          </div>
+          <div class="mini">
+            <div class="mini__icon" aria-hidden="true">🧰</div>
+            <div>
+              <div class="mini__title">Diagnóstico con pruebas</div>
+              <div class="mini__text">Escaneo y revisión mecánica</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="contenido">
+    <!-- Servicios -->
+    <section class="section" id="servicios">
+      <div class="container">
+        <div class="section__head">
+          <h2>Servicios</h2>
+          <p class="muted">Cobertura amplia para mantenimiento y reparaciones.</p>
+        </div>
+
+        <div class="grid-3" role="list">
+          <article class="service" role="listitem">
+            <div class="service__icon" aria-hidden="true">🧪</div>
+            <h3>Diagnóstico</h3>
+            <p>Localizamos la causa del problema con escaneo, inspección y pruebas.</p>
+            <ul class="list">
+              <li>Revisión de códigos</li>
+              <li>Pruebas de componentes</li>
+              <li>Informe y recomendaciones</li>
+            </ul>
+          </article>
+
+          <article class="service" role="listitem">
+            <div class="service__icon" aria-hidden="true">🛠️</div>
+            <h3>Reparaciones</h3>
+            <p>Trabajos mecánicos con procesos claros y control de calidad.</p>
+            <ul class="list">
+              <li>Frenos y suspensión</li>
+              <li>Motor y transmisión</li>
+              <li>Electricidad del auto</li>
+            </ul>
+          </article>
+
+          <article class="service" role="listitem">
+            <div class="service__icon" aria-hidden="true">🧼</div>
+            <h3>Mantenimiento</h3>
+            <p>Preventivo para alargar la vida útil y evitar fallas costosas.</p>
+            <ul class="list">
+              <li>Cambio de aceite y filtros</li>
+              <li>Alineación y balanceo</li>
+              <li>Revisión de fluidos</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="callout">
+          <div class="callout__icon" aria-hidden="true">✅</div>
+          <div>
+            <h3>Transparencia</h3>
+            <p>
+              Antes de reparar, te mostramos hallazgos y estimamos el costo.
+              Ajustamos contigo según prioridades y presupuesto.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Precios -->
+    <section class="section section--alt" id="precios">
+      <div class="container">
+        <div class="section__head">
+          <h2>Precios estimados</h2>
+          <p class="muted">Valores orientativos. El precio final se confirma con diagnóstico.</p>
+        </div>
+
+        <div class="pricing">
+          <div class="pricing__card">
+            <h3>Revisión inicial</h3>
+            <div class="price">$19.99</div>
+            <p class="muted">Inspección general y recomendación.</p>
+            <ul class="list">
+              <li>Checklist básico</li>
+              <li>Diagnóstico preliminar</li>
+              <li>Reporte</li>
+            </ul>
+          </div>
+          <div class="pricing__card pricing__card--featured">
+            <div class="ribbon">Más solicitado</div>
+            <h3>Escaneo + diagnóstico</h3>
+            <div class="price">$49.99</div>
+            <p class="muted">Ideal cuando hay testigos o fallas intermitentes.</p>
+            <ul class="list">
+              <li>Lectura de códigos</li>
+              <li>Pruebas de sistema</li>
+              <li>Plan de reparación</li>
+            </ul>
+          </div>
+          <div class="pricing__card">
+            <h3>Mantenimiento</h3>
+            <div class="price">$39.99</div>
+            <p class="muted">Preventivo con revisión de puntos críticos.</p>
+            <ul class="list">
+              <li>Aceite y filtros</li>
+              <li>Revisión de fluidos</li>
+              <li>Checklist final</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="estimator" aria-label="Calculadora de presupuesto">
+          <h3>Calculadora rápida</h3>
+          <p class="muted">Selecciona el servicio y obtén un rango estimado.</p>
+
+          <form id="calc">
+            <div class="row">
+              <div class="field">
+                <label for="tipoServicio">Servicio</label>
+                <select id="tipoServicio" required>
+                  <option value="" selected>Elige…</option>
+                  <option value="b">Frenos</option>
+                  <option value="s">Suspensión</option>
+                  <option value="m">Motor</option>
+                  <option value="t">Transmisión / embrague</option>
+                  <option value="a">Aire acondicionado</option>
+                  <option value="e">Electricidad</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="nivel">Nivel de urgencia</label>
+                <select id="nivel" required>
+                  <option value="" selected>Elige…</option>
+                  <option value="1">Normal</option>
+                  <option value="2">Intermedio</option>
+                  <option value="3">Urgente</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label for="precio">Rango estimado</label>
+                <div class="range" id="rangeBox">—</div>
+              </div>
+              <div class="field field--cta">
+                <button class="btn btn--primary" type="button" id="btnCalcular">Calcular</button>
+              </div>
+            </div>
+          </form>
+
+          <p class="muted" style="margin-top: 10px;">
+            Estimación basada en complejidad. Confirmamos refacciones, mano de obra y estado real.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo trabajamos -->
+    <section class="section" id="como-funcionamos">
+      <div class="container">
+        <div class="section__head">
+          <h2>Cómo trabajamos</h2>
+          <p class="muted">Un flujo simple para que sepas qué sigue en cada paso.</p>
+        </div>
+
+        <div class="timeline" role="list">
+          <div class="t-item" role="listitem">
+            <div class="t-dot" aria-hidden="true">1</div>
+            <div class="t-body">
+              <h3>1. Recepción y solicitud</h3>
+              <p>Agendamos, escuchamos síntomas y revisamos documentación básica.</p>
+            </div>
+          </div>
+          <div class="t-item" role="listitem">
+            <div class="t-dot" aria-hidden="true">2</div>
+            <div class="t-body">
+              <h3>2. Diagnóstico</h3>
+              <p>Escaneo, inspección y pruebas. Te compartimos hallazgos con claridad.</p>
+            </div>
+          </div>
+          <div class="t-item" role="listitem">
+            <div class="t-dot" aria-hidden="true">3</div>
+            <div class="t-body">
+              <h3>3. Presupuesto y aprobación</h3>
+              <p>Proponemos opciones, costos estimados y tiempos. Solo avanzamos con tu OK.</p>
+            </div>
+          </div>
+          <div class="t-item" role="listitem">
+            <div class="t-dot" aria-hidden="true">4</div>
+            <div class="t-body">
+              <h3>4. Reparación y verificación</h3>
+              <p>Realizamos el trabajo y verificamos el correcto funcionamiento.</p>
+            </div>
+          </div>
+          <div class="t-item" role="listitem">
+            <div class="t-dot" aria-hidden="true">5</div>
+            <div class="t-body">
+              <h3>5. Entrega y recomendación</h3>
+              <p>Te entregamos reporte, recomendaciones y mantenimiento sugerido.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq">
+          <h3>Preguntas frecuentes</h3>
+          <div class="faq__grid" role="list">
+            <details class="qa" role="listitem">
+              <summary>¿Manejan garantía?</summary>
+              <p>Sí. Garantizamos los trabajos y refacciones instaladas, según el tipo de servicio.</p>
+            </details>
+            <details class="qa" role="listitem">
+              <summary>¿Trabajan con refacciones originales?</summary>
+              <p>Podemos trabajar con originales o equivalentes de buena calidad. Siempre lo confirmamos contigo.</p>
+            </details>
+            <details class="qa" role="listitem">
+              <summary>¿Cuánto tardan?</summary>
+              <p>Depende de la complejidad. En general, el diagnóstico toma 24–48h y la reparación se agenda con tu aprobación.</p>
+            </details>
+            <details class="qa" role="listitem">
+              <summary>¿Puedo pedir solo revisión?</summary>
+              <p>Sí. Puedes solicitar revisión inicial o escaneo; con base en eso decides si continúas con la reparación.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galería -->
+    <section class="section section--alt" id="galeria">
+      <div class="container">
+        <div class="section__head">
+          <h2>Galería</h2>
+          <p class="muted">Imágenes ilustrativas: talleres, herramientas y procesos.</p>
+        </div>
+
+        <div class="gallery" aria-label="Galería">
+          <figure class="gcard">
+            <div class="gimg" style="background-image: url('https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1200&q=60');" role="img" aria-label="Herramientas"></div>
+            <figcaption>Herramientas especializadas</figcaption>
+          </figure>
+          <figure class="gcard">
+            <div class="gimg" style="background-image: url('https://images.unsplash.com/photo-1581091215367-59ab6b3a7b4c?auto=format&fit=crop&w=1200&q=60');" role="img" aria-label="Reparación"></div>
+            <figcaption>Proceso de reparación</figcaption>
+          </figure>
+          <figure class="gcard">
+            <div class="gimg" style="background-image: url('https://images.unsplash.com/photo-1600172467244-04d36d93a46b?auto=format&fit=crop&w=1200&q=60');" role="img" aria-label="Escaneo"></div>
+            <figcaption>Escaneo y diagnóstico</figcaption>
+          </figure>
+          <figure class="gcard">
+            <div class="gimg" style="background-image: url('https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=1200&q=60');" role="img" aria-label="Mantenimiento"></div>
+            <figcaption>Mantenimiento preventivo</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Opiniones -->
+    <section class="section" id="opiniones">
+      <div class="container">
+        <div class="section__head">
+          <h2>Opiniones de clientes</h2>
+          <p class="muted">Reseñas simuladas para mostrar el diseño y el comportamiento.</p>
+        </div>
+
+        <div class="review-grid" role="list">
+          <article class="review" role="listitem">
+            <div class="review__top">
+              <div class="avatar" aria-hidden="true">JM</div>
+              <div>
+                <h3 class="review__name">Juan M.</h3>
+                <div class="stars" aria-label="5 estrellas">★★★★★</div>
+              </div>
+            </div>
+            <p>Buen diagnóstico y explicación clara. Me dieron opciones y el trabajo quedó excelente.</p>
+          </article>
+          <article class="review" role="listitem">
+            <div class="review__top">
+              <div class="avatar" aria-hidden="true">AR</div>
+              <div>
+                <h3 class="review__name">Ana R.</h3>
+                <div class="stars" aria-label="5 estrellas">★★★★★</div>
+              </div>
+            </div>
+            <p>Atendieron rápido, respetaron el presupuesto y dejaron el carro listo para viajar.</p>
+          </article>
+          <article class="review" role="listitem">
+            <div class="review__top">
+              <div class="avatar" aria-hidden="true">CL</div>
+              <div>
+                <h3 class="review__name">Carlos L.</h3>
+                <div class="stars" aria-label="5 estrellas">★★★★★</div>
+              </div>
+            </div>
+            <p>Muy profesionales. La prueba final confirmó que todo funcionaba sin ruidos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="section section--alt" id="contacto">
+      <div class="container">
+        <div class="section__head">
+          <h2>Contacto y solicitud de cita</h2>
+          <p class="muted">Completa el formulario y te confirmamos.</p>
+        </div>
+
+        <div class="contact">
+          <form id="contactForm" class="contact__form" novalidate>
+            <div class="row">
+              <div class="field">
+                <label for="nombre">Nombre</label>
+                <input id="nombre" name="nombre" type="text" required placeholder="Tu nombre" />
+                <small class="error" id="errNombre" aria-live="polite"></small>
+              </div>
+              <div class="field">
+                <label for="telefono">Teléfono</label>
+                <input id="telefono" name="telefono" type="tel" required placeholder="Ej. 55 1234 5678" />
+                <small class="error" id="errTelefono" aria-live="polite"></small>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label for="correo">Correo</label>
+                <input id="correo" name="correo" type="email" placeholder="opcional@correo.com" />
+              </div>
+              <div class="field">
+                <label for="auto">Auto (marca/modelo)</label>
+                <input id="auto" name="auto" type="text" required placeholder="Ej. Honda Civic 2016" />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label for="motivo">Motivo</label>
+                <select id="motivo" name="motivo" required>
+                  <option value="" selected>Elige…</option>
+                  <option value="Mantenimiento">Mantenimiento preventivo</option>
+                  <option value="Frenos">Frenos</option>
+                  <option value="Suspensión">Suspensión</option>
+                  <option value="Motor">Motor</option>
+                  <option value="Aire acondicionado">Aire acondicionado</option>
+                  <option value="Transmisión">Transmisión / embrague</option>
+                  <option value="Electricidad">Electricidad</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="preferencia">Preferencia de contacto</label>
+                <select id="preferencia" name="preferencia" required>
+                  <option value="WhatsApp" selected>WhatsApp</option>
+                  <option value="Llamada">Llamada</option>
+                  <option value="Correo">Correo</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="detalle">Detalle del problema</label>
+              <textarea id="detalle" name="detalle" rows="5" required placeholder="Describe síntomas, desde cuándo ocurre, testigos encendidos…"></textarea>
+              <small class="error" id="errDetalle" aria-live="polite"></small>
+            </div>
+
+            <div class="row row--end">
+              <button class="btn btn--primary" type="submit">Enviar solicitud</button>
+              <button class="btn btn--ghost" type="button" id="btnDemo">Autocompletar ejemplo</button>
+            </div>
+
+            <div class="form-status" id="formStatus" aria-live="polite"></div>
+          </form>
+
+          <aside class="contact__side" aria-label="Información de la empresa">
+            <div class="side-card">
+              <h3>Datos del taller</h3>
+              <ul class="info-list">
+                <li><span aria-hidden="true">📍</span> <strong>Dirección:</strong> Av. Principal #123</li>
+                <li><span aria-hidden="true">📞</span> <strong>Tel:</strong> +52 55 0000 0000</li>
+                <li><span aria-hidden="true">✉️</span> <strong>Correo:</strong> contacto@tallermecanica.com</li>
+              </ul>
+              <div class="map" role="img" aria-label="Mapa ilustrativo"></div>
+            </div>
+
+            <div class="side-card">
+              <h3>Checklist rápido</h3>
+              <p class="muted">Antes de venir, revisa si aplica:</p>
+              <ul class="checklist">
+                <li><span aria-hidden="true">✔</span> Luces de tablero encendidas</li>
+                <li><span aria-hidden="true">✔</span> Ruidos al frenar o acelerar</li>
+                <li><span aria-hidden="true">✔</span> Vibración o pérdida de potencia</li>
+                <li><span aria-hidden="true">✔</span> Consumo de aceite o fugas</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__left">
+        <div class="brand brand--footer">
+          <div class="logo" aria-hidden="true">⚙️</div>
+          <div>
+            <div class="brand__name">Taller Mecánica</div>
+            <div class="brand__tag">© <span id="year"></span> • Todos los derechos reservados</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer__right">
+        <a href="#inicio">Volver arriba</a>
+        <span class="dot" aria-hidden="true">•</span>
+        <a href="#contacto">Agendar</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast (opcional) -->
+  <div id="toast" class="toast" aria-live="polite" aria-atomic="true" hidden>
+    <div class="toast__msg" id="toastMsg"></div>
+    <button class="toast__close" id="toastClose" type="button" aria-label="Cerrar">✕</button>
+  </div>
+</body>
+</html>
